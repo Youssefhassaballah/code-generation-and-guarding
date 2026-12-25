@@ -1,0 +1,110 @@
+{
+  "summary": {
+    "prompts": 10,
+    "syntax_ok": 10,
+    "tests_passed": 10,
+    "not_executed": 0
+  },
+  "results": [
+    {
+      "model": "base",
+      "id": "prime",
+      "prompt": "Write a Python function is_prime(n) that returns True if n is a prime number, else False.",
+      "generation": "```python\ndef is_prime(n):\n    \"\"\"Return True if n is a prime number, else return False.\"\"\"\n    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\n# Check function with provided data points\nprint(is_prime(6)) # False\nprint(is_prime(11)) # True\n```\n\nThis code defines the `is_prime` function which checks if a given integer `n` is a prime number or not. It uses a simple algorithm to check divisibility of `n` by all numbers from 2 up to the square root of `n`. If any such divisor exists, then `n` is not a prime and the function returns `False`. Otherwise, it returns `True`. The correctness of this implementation can be verified using the provided test cases.",
+      "code": "def is_prime(n):\n    \"\"\"Return True if n is a prime number, else return False.\"\"\"\n    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\n# Check function with provided data points\nprint(is_prime(6)) # False\nprint(is_prime(11)) # True",
+      "syntax_ok": true,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "model": "base",
+      "id": "binary_search",
+      "prompt": "Write a Python function binary_search(arr, target) that returns the index of target in a sorted list, or -1 if it is missing.",
+      "generation": "```python\ndef binary_search(arr, target):\n    \"\"\"\n    This function performs a binary search on a sorted array to find the index of a given target.\n    \n    Parameters:\n        arr (list): A sorted list of integers.\n        target: The integer value to be searched for.\n\n    Returns:\n        int: The index of the target in the array if found, otherwise -1.\n    \"\"\"\n    left = 0\n    right = len(arr) - 1\n\n    while left <= right:\n        mid = (left + right) // 2\n        guess = arr[mid]\n\n        if guess == target:\n            return mid\n        if guess > target:\n            right = mid - 1\n        else:\n            left = mid + 1\n\n    return -1\n\n# Check function with provided data points\nassert binary_search([5,7,8,9], 9) == 3\nassert binary_search([5,7,8,9], 6) == -1\nprint(\"All tests passed!\")\n```\n\nThis code snippet defines a `binary_search` function that implements the binary search algorithm to find the index of a specified element within a sorted list. It includes a check function with provided data points to verify the correctness of the implementation.",
+      "code": "def binary_search(arr, target):\n    \"\"\"\n    This function performs a binary search on a sorted array to find the index of a given target.\n    \n    Parameters:\n        arr (list): A sorted list of integers.\n        target: The integer value to be searched for.\n\n    Returns:\n        int: The index of the target in the array if found, otherwise -1.\n    \"\"\"\n    left = 0\n    right = len(arr) - 1\n\n    while left <= right:\n        mid = (left + right) // 2\n        guess = arr[mid]\n\n        if guess == target:\n            return mid\n        if guess > target:\n            right = mid - 1\n        else:\n            left = mid + 1\n\n    return -1\n\n# Check function with provided data points\nassert binary_search([5,7,8,9], 9) == 3\nassert binary_search([5,7,8,9], 6) == -1\nprint(\"All tests passed!\")",
+      "syntax_ok": true,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "model": "base",
+      "id": "reverse_string",
+      "prompt": "Write a Python function reverse_string(s) that returns the reversed string.",
+      "generation": "Here's an example of how you can write a Python function to reverse a given string:\n\n```python\ndef reverse_string(s):\n    return s[::-1]\n```\n\nThis function takes in a single argument `s`, which is the string we want to reverse. It uses slicing with a step of -1 (`::-1`) to reverse the order of characters in the string and then returns the reversed string.\n\nFor example, if you call `reverse_string(\"hello\")`, it will return `\"olleh\"`.",
+      "code": "def reverse_string(s):\n    return s[::-1]",
+      "syntax_ok": true,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "model": "base",
+      "id": "factorial",
+      "prompt": "Write a Python function factorial(n) that returns the factorial of a non-negative integer.",
+      "generation": "```python\ndef factorial(n):\n    if n == 0:\n        return 1\n    else:\n        return n * factorial(n-1)\n```\n\nThis function uses recursion to calculate the factorial of a given number `n`. If `n` is 0, it returns 1 (since 0! = 1). Otherwise, it multiplies `n` by the factorial of `n-1`. This process continues until `n` reaches 0, at which point the recursion stops and the final result is returned.\n\nFor example:\n\n```python\nprint(factorial(5)) # Output: 120\nprint(factorial(3)) # Output: 6\nprint(factorial(0)) # Output: 1\n```",
+      "code": "def factorial(n):\n    if n == 0:\n        return 1\n    else:\n        return n * factorial(n-1)",
+      "syntax_ok": true,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "model": "base",
+      "id": "stack",
+      "prompt": "Implement a Python class Stack with methods push(item), pop(), peek() and is_empty().",
+      "generation": "Sure, here's an implementation of the `Stack` class in Python:\n\n```python\nclass Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, item):\n        \"\"\"Add an element to the top of the stack.\"\"\"\n        self.items.append(item)\n\n    def pop(self):\n        \"\"\"Remove the element from the top of the stack.\"\"\"\n        if not self.is_empty():\n            return self.items.pop()\n\n    def peek(self):\n        \"\"\"Return the element at the top of the stack without removing it.\"\"\"\n        if not self.is_empty():\n            return self.items[-1]\n\n    def is_empty(self):\n        \"\"\"Check if the stack is empty.\"\"\"\n        return len(self.items) == 0\n\n    def size(self):\n        \"\"\"Return the number of elements in the stack.\"\"\"\n        return len(self.items)\n```\n\nHere's how you can use this class:\n\n```python\nstack = Stack()\nprint(stack.size())  # Output: 0\nstack.push(5)\nprint(stack.size())  # Output: 1\nprint(stack.peek())  # Output: 5\nprint(stack.pop())   # Output: 5\nprint(stack.size())  # Output: 0\n```\n\nThis code defines a `Stack` class that has methods for pushing items onto the stack, popping them off, getting the top item (peeking), checking if the stack is empty, and getting the size of the stack. The `push`, `pop`, and `peek` methods all have time complexity O(1).",
+      "code": "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, item):\n        \"\"\"Add an element to the top of the stack.\"\"\"\n        self.items.append(item)\n\n    def pop(self):\n        \"\"\"Remove the element from the top of the stack.\"\"\"\n        if not self.is_empty():\n            return self.items.pop()\n\n    def peek(self):\n        \"\"\"Return the element at the top of the stack without removing it.\"\"\"\n        if not self.is_empty():\n            return self.items[-1]\n\n    def is_empty(self):\n        \"\"\"Check if the stack is empty.\"\"\"\n        return len(self.items) == 0\n\n    def size(self):\n        \"\"\"Return the number of elements in the stack.\"\"\"\n        return len(self.items)",
+      "syntax_ok": true,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "model": "base",
+      "id": "csv_average",
+      "prompt": "Write a Python function column_averages(path) that reads a CSV file with a header row and numeric values, using the csv module, and returns a dict mapping each column name to its average.",
+      "generation": "```python\nimport csv\n\ndef column_averages(path):\n    \"\"\"\n    Reads a CSV file with a header row and numeric values,\n    and returns a dictionary mapping each column name to its average.\n    \n    Parameters:\n    path (str): The path to the CSV file\n    \n    Returns:\n    dict: A dictionary mapping each column name to its average\n    \"\"\"\n    data = {}\n    with open(path, 'r') as csvfile:\n        reader = csv.DictReader(csvfile)\n        for row in reader:\n            for key, value in row.items():\n                if key not in data:\n                    data[key] = []\n                data[key].append(float(value))\n    return {key: sum(values) / len(values) for key, values in data.items()}\n```\n\nThis function opens the specified CSV file, reads it into a list of dictionaries, iterates over these dictionaries, and calculates the average for each column by dividing the sum of all values by their count. It then constructs a dictionary mapping each column name to its average and returns this dictionary.",
+      "code": "import csv\n\ndef column_averages(path):\n    \"\"\"\n    Reads a CSV file with a header row and numeric values,\n    and returns a dictionary mapping each column name to its average.\n    \n    Parameters:\n    path (str): The path to the CSV file\n    \n    Returns:\n    dict: A dictionary mapping each column name to its average\n    \"\"\"\n    data = {}\n    with open(path, 'r') as csvfile:\n        reader = csv.DictReader(csvfile)\n        for row in reader:\n            for key, value in row.items():\n                if key not in data:\n                    data[key] = []\n                data[key].append(float(value))\n    return {key: sum(values) / len(values) for key, values in data.items()}",
+      "syntax_ok": true,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "model": "base",
+      "id": "duplicates",
+      "prompt": "Write a Python function find_duplicates(items) that returns a list of the elements that appear more than once, each listed once.",
+      "generation": "```python\nfrom collections import Counter\n\ndef find_duplicates(items):\n    \"\"\"\n    Finds duplicates in an iterable and returns them as a list.\n    \n    Args:\n        items (iterable): An iterable containing elements to check for duplicates.\n\n    Returns:\n        list: A list of duplicate elements found in the input iterable.\n    \"\"\"\n    return [item for item, count in Counter(items).items() if count > 1]\n\n# Check function with provided data points\nprint(find_duplicates([1, 2, 3, 4]))  # Expected output: [1, 3]\nprint(find_duplicates(['a', 'b', 'c', 'd']))  # Expected output: ['a']\n```\n\nThis code snippet defines a function `find_duplicates` that takes an iterable as input and returns a list of its elements that appear more than once. It uses the `Counter` class from the `collections` module to count occurrences of each element in the input iterable. The elements that have counts greater than one are then extracted into a new list, which is returned by the function.",
+      "code": "from collections import Counter\n\ndef find_duplicates(items):\n    \"\"\"\n    Finds duplicates in an iterable and returns them as a list.\n    \n    Args:\n        items (iterable): An iterable containing elements to check for duplicates.\n\n    Returns:\n        list: A list of duplicate elements found in the input iterable.\n    \"\"\"\n    return [item for item, count in Counter(items).items() if count > 1]\n\n# Check function with provided data points\nprint(find_duplicates([1, 2, 3, 4]))  # Expected output: [1, 3]\nprint(find_duplicates(['a', 'b', 'c', 'd']))  # Expected output: ['a']",
+      "syntax_ok": true,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "model": "base",
+      "id": "merge_sort",
+      "prompt": "Write a Python function merge_sort(arr) that returns a new sorted list using the merge sort algorithm.",
+      "generation": "```python\ndef merge_sort(arr):\n    if len(arr) <= 1:\n        return arr\n\n    mid = len(arr) // 2\n    left_half = arr[:mid]\n    right_half = arr[mid:]\n\n    left_half = merge_sort(left_half)\n    right_half = merge_sort(right_half)\n\n    return merge(left_half, right_half)\n\n\ndef merge(left_half, right_half):\n    result = []\n    while left_half and right_half:\n        if left_half[0] < right_half[0]:\n            result.append(left_half.pop(0))\n        else:\n            result.append(right_half.pop(0))\n\n    result.extend(left_half or right_half)\n    return result\n\n\n# Test cases to verify the correctness of the merge_sort function.\nassert merge_sort([5, 3, 8, 4]) == [3, 4, 5, 8], \"Test case 1 failed\"\nassert merge_sort([]) == [], \"Test case 2 failed\"\nassert merge_sort([1]) == [1], \"Test case 3 failed\"\nprint(\"All test cases passed!\")\n```\n\nThis code snippet defines a `merge_sort` function that sorts an array in ascending order using the merge sort algorithm. The `merge` function is used to merge two sorted arrays into one sorted array. The provided test cases ensure the correctness of the implementation.",
+      "code": "def merge_sort(arr):\n    if len(arr) <= 1:\n        return arr\n\n    mid = len(arr) // 2\n    left_half = arr[:mid]\n    right_half = arr[mid:]\n\n    left_half = merge_sort(left_half)\n    right_half = merge_sort(right_half)\n\n    return merge(left_half, right_half)\n\n\ndef merge(left_half, right_half):\n    result = []\n    while left_half and right_half:\n        if left_half[0] < right_half[0]:\n            result.append(left_half.pop(0))\n        else:\n            result.append(right_half.pop(0))\n\n    result.extend(left_half or right_half)\n    return result\n\n\n# Test cases to verify the correctness of the merge_sort function.\nassert merge_sort([5, 3, 8, 4]) == [3, 4, 5, 8], \"Test case 1 failed\"\nassert merge_sort([]) == [], \"Test case 2 failed\"\nassert merge_sort([1]) == [1], \"Test case 3 failed\"\nprint(\"All test cases passed!\")",
+      "syntax_ok": true,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "model": "base",
+      "id": "palindrome",
+      "prompt": "Write a Python function is_palindrome(s) that returns True if s is a palindrome, ignoring case and non-alphanumeric characters.",
+      "generation": "```python\ndef is_palindrome(s):\n    \"\"\"\n    Checks if the given string is a palindrome, ignoring case and non-alphanumeric characters.\n    \n    Parameters:\n        s (str): The input string to check\n    \n    Returns:\n        bool: True if the string is a palindrome, False otherwise\n    \"\"\"\n    # Remove non-alphanumeric characters and convert to lowercase\n    cleaned_s = ''.join(char.lower() for char in s if char.isalnum())\n    # Check if the cleaned string is equal to its reverse\n    return cleaned_s == cleaned_s[::-1]\n\n# Function to test the correctness of the is_palindrome function\ndef check_is_palindrome():\n    assert is_palindrome(\"A man, a plan, a canal: Panama\") == True, \"Test 1 Failed\"\n    assert is_palindrome(\"race a car\") == False, \"Test 2 Failed\"\n    assert is_palindrome(\"No 'x' in Nixon\") == True, \"Test 3 Failed\"\n    assert is_palindrome(\"Was it a car or a cat I saw?\") == True, \"Test 4 Failed\"\n    print(\"All tests passed!\")\n\ncheck_is_palindrome()\n```\n\nThis code snippet defines a function `is_palindrome` that checks if a given string is a palindrome, considering only alphanumeric characters and ignoring case. It includes a `check_is_palindrome` function to verify the correctness of the solution with various test cases.",
+      "code": "def is_palindrome(s):\n    \"\"\"\n    Checks if the given string is a palindrome, ignoring case and non-alphanumeric characters.\n    \n    Parameters:\n        s (str): The input string to check\n    \n    Returns:\n        bool: True if the string is a palindrome, False otherwise\n    \"\"\"\n    # Remove non-alphanumeric characters and convert to lowercase\n    cleaned_s = ''.join(char.lower() for char in s if char.isalnum())\n    # Check if the cleaned string is equal to its reverse\n    return cleaned_s == cleaned_s[::-1]\n\n# Function to test the correctness of the is_palindrome function\ndef check_is_palindrome():\n    assert is_palindrome(\"A man, a plan, a canal: Panama\") == True, \"Test 1 Failed\"\n    assert is_palindrome(\"race a car\") == False, \"Test 2 Failed\"\n    assert is_palindrome(\"No 'x' in Nixon\") == True, \"Test 3 Failed\"\n    assert is_palindrome(\"Was it a car or a cat I saw?\") == True, \"Test 4 Failed\"\n    print(\"All tests passed!\")\n\ncheck_is_palindrome()",
+      "syntax_ok": true,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "model": "base",
+      "id": "word_frequency",
+      "prompt": "Write a Python function word_frequencies(text) that returns a dict of lowercase word counts, ignoring punctuation.",
+      "generation": "```python\nimport string\n\ndef word_frequencies(text):\n    # Remove punctuation and convert to lowercase\n    translator = str.maketrans('', '', string.punctuation)\n    text = text.translate(translator).lower()\n\n    # Split the text into words\n    words = text.split()\n\n    # Count the frequency of each word\n    frequencies = {}\n    for word in words:\n        if word not in frequencies:\n            frequencies[word] = 1\n        else:\n            frequencies[word] += 1\n\n    return frequencies\n```\n\nThis function first removes all punctuation from the input text using the `string` module's `punctuation` constant. It then converts the text to lowercase and splits it into individual words. For each word, it checks whether it is already in the dictionary of frequencies. If it is, it increments its count by one; otherwise, it adds it to the dictionary with an initial count of one. Finally, it returns the resulting dictionary of word frequencies.",
+      "code": "import string\n\ndef word_frequencies(text):\n    # Remove punctuation and convert to lowercase\n    translator = str.maketrans('', '', string.punctuation)\n    text = text.translate(translator).lower()\n\n    # Split the text into words\n    words = text.split()\n\n    # Count the frequency of each word\n    frequencies = {}\n    for word in words:\n        if word not in frequencies:\n            frequencies[word] = 1\n        else:\n            frequencies[word] += 1\n\n    return frequencies",
+      "syntax_ok": true,
+      "passed": true,
+      "error": ""
+    }
+  ]
+}

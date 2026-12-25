@@ -1,0 +1,16 @@
+{
+  "raw_rows": 49626,
+  "removed": {
+    "duplicate": 24764,
+    "output_too_short": 102
+  },
+  "valid_unique_rows": 24760,
+  "skipped_over_max_length": 0,
+  "train_samples": 2000,
+  "val_samples": 200,
+  "column_mapping": {
+    "instruction": "instruction",
+    "input": "input",
+    "output": "output"
+  }
+}

@@ -1,0 +1,279 @@
+model,id,prompt,generation,code,syntax_ok,passed,error
+finetuned,prime,"Write a Python function is_prime(n) that returns True if n is a prime number, else False.","```python
+def is_prime(n):
+    for i in range(2,n//2+1):
+        if n % i == 0:
+            return False
+    return True
+
+# Test cases
+print(is_prime(3)) # True
+print(is_prime(4)) # False
+```","def is_prime(n):
+    for i in range(2,n//2+1):
+        if n % i == 0:
+            return False
+    return True
+
+# Test cases
+print(is_prime(3)) # True
+print(is_prime(4)) # False",True,False,AssertionError
+finetuned,binary_search,"Write a Python function binary_search(arr, target) that returns the index of target in a sorted list, or -1 if it is missing.","```python
+def binary_search(arr, target):
+    left = 0
+    right = len(arr) - 1
+
+    while left <= right:
+        mid = (left + right)//2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
+```","def binary_search(arr, target):
+    left = 0
+    right = len(arr) - 1
+
+    while left <= right:
+        mid = (left + right)//2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1",True,True,
+finetuned,reverse_string,Write a Python function reverse_string(s) that returns the reversed string.,"```python
+def reverse_string(s):
+    return s[::-1]
+```","def reverse_string(s):
+    return s[::-1]",True,True,
+finetuned,factorial,Write a Python function factorial(n) that returns the factorial of a non-negative integer.,"```python
+def factorial(n):
+    if n == 0:
+        return 1
+    else:
+        result = 1
+        for i in range(2, n + 1):
+            result *= i
+        return result
+
+# Test
+print(factorial(5)) # 120
+```","def factorial(n):
+    if n == 0:
+        return 1
+    else:
+        result = 1
+        for i in range(2, n + 1):
+            result *= i
+        return result
+
+# Test
+print(factorial(5)) # 120",True,True,
+finetuned,stack,"Implement a Python class Stack with methods push(item), pop(), peek() and is_empty().","```python
+class Stack:
+    def __init__(self):
+        self.items = []
+
+    def push(self, item):
+        self.items.append(item)
+
+    def pop(self):
+        return self.items.pop()
+
+    def peek(self):
+        return self.items[-1]
+
+    def is_empty(self):
+        return len(self.items) == 0
+```","class Stack:
+    def __init__(self):
+        self.items = []
+
+    def push(self, item):
+        self.items.append(item)
+
+    def pop(self):
+        return self.items.pop()
+
+    def peek(self):
+        return self.items[-1]
+
+    def is_empty(self):
+        return len(self.items) == 0",True,True,
+finetuned,csv_average,"Write a Python function column_averages(path) that reads a CSV file with a header row and numeric values, using the csv module, and returns a dict mapping each column name to its average.","```python
+import csv
+
+def column_averages(path):
+    data = []
+    with open(path, 'r') as f:
+        reader = csv.reader(f)
+        for row in reader:
+            data.append(row)
+
+    averages = {}
+    for i in range(len(data[0])):
+        col_avg = 0
+        for row in data:
+            if i < len(row):
+                col_avg += float(row[i])
+        col_avg /= len(data)
+        averages[data[0][i]] = col_avg
+    
+    return averages
+```","import csv
+
+def column_averages(path):
+    data = []
+    with open(path, 'r') as f:
+        reader = csv.reader(f)
+        for row in reader:
+            data.append(row)
+
+    averages = {}
+    for i in range(len(data[0])):
+        col_avg = 0
+        for row in data:
+            if i < len(row):
+                col_avg += float(row[i])
+        col_avg /= len(data)
+        averages[data[0][i]] = col_avg
+    
+    return averages",True,False,ValueError: could not convert string to float: 'a'
+finetuned,duplicates,"Write a Python function find_duplicates(items) that returns a list of the elements that appear more than once, each listed once.","```python
+def find_duplicates(items):
+    duplicates = []
+    for item in items:
+        if items.count(item) > 1:
+            duplicates.append(item)
+    return duplicates
+
+# Test
+items = [1,2,3,4,5,6,7]
+print(find_duplicates(items))
+# Output: [1, 2, 3, 4, 5, 6, 7] 
+```","def find_duplicates(items):
+    duplicates = []
+    for item in items:
+        if items.count(item) > 1:
+            duplicates.append(item)
+    return duplicates
+
+# Test
+items = [1,2,3,4,5,6,7]
+print(find_duplicates(items))
+# Output: [1, 2, 3, 4, 5, 6, 7]",True,False,AssertionError
+finetuned,merge_sort,Write a Python function merge_sort(arr) that returns a new sorted list using the merge sort algorithm.,"```python
+def merge_sort(arr):
+    if len(arr) > 1:
+        mid = len(arr)//2
+        left_half = arr[:mid]
+        right_half = arr[mid:]
+        
+        merge_sort(left_half)
+        merge_sort(right_half)
+        
+        i = j = k = 0
+        
+        while i < len(left_half) and j < len(right_half):
+            if left_half[i] < right_half[j]:
+                arr[k] = left_half[i]
+                i += 1
+            else:
+                arr[k] = right_half[j]
+                j += 1
+            k += 1
+            
+        while i < len(left_half):
+            arr[k] = left_half[i]
+            i += 1
+            k += 1
+            
+        while j < len(right_half):
+            arr[k] = right_half[j]
+            j += 1
+            k += 1
+
+    return arr
+```","def merge_sort(arr):
+    if len(arr) > 1:
+        mid = len(arr)//2
+        left_half = arr[:mid]
+        right_half = arr[mid:]
+        
+        merge_sort(left_half)
+        merge_sort(right_half)
+        
+        i = j = k = 0
+        
+        while i < len(left_half) and j < len(right_half):
+            if left_half[i] < right_half[j]:
+                arr[k] = left_half[i]
+                i += 1
+            else:
+                arr[k] = right_half[j]
+                j += 1
+            k += 1
+            
+        while i < len(left_half):
+            arr[k] = left_half[i]
+            i += 1
+            k += 1
+            
+        while j < len(right_half):
+            arr[k] = right_half[j]
+            j += 1
+            k += 1
+
+    return arr",True,True,
+finetuned,palindrome,"Write a Python function is_palindrome(s) that returns True if s is a palindrome, ignoring case and non-alphanumeric characters.","```python
+def is_palindrome(s):
+    # Remove non-alphanumeric characters and convert to lowercase
+    s = ''.join([char.lower() for char in s if char.isalnum()])
+    
+    # Reverse the string
+    rev_s = s[::-1]
+    
+    # Check if the reversed string is equal to the original string
+    return s == rev_s
+
+# Test cases
+print(is_palindrome(""A man, a plan, a canal, Panama""))  # True
+print(is_palindrome(""race a car""))  # False
+print(is_palindrome(""Madam, I'm Adam""))  # True
+```","def is_palindrome(s):
+    # Remove non-alphanumeric characters and convert to lowercase
+    s = ''.join([char.lower() for char in s if char.isalnum()])
+    
+    # Reverse the string
+    rev_s = s[::-1]
+    
+    # Check if the reversed string is equal to the original string
+    return s == rev_s
+
+# Test cases
+print(is_palindrome(""A man, a plan, a canal, Panama""))  # True
+print(is_palindrome(""race a car""))  # False
+print(is_palindrome(""Madam, I'm Adam""))  # True",True,True,
+finetuned,word_frequency,"Write a Python function word_frequencies(text) that returns a dict of lowercase word counts, ignoring punctuation.","```python
+def word_frequencies(text):
+    words = text.lower().split()
+    frequencies = {}
+    for word in words:
+        if word not in frequencies:
+            frequencies[word] = 1
+        else:
+            frequencies[word] += 1
+    return frequencies
+```","def word_frequencies(text):
+    words = text.lower().split()
+    frequencies = {}
+    for word in words:
+        if word not in frequencies:
+            frequencies[word] = 1
+        else:
+            frequencies[word] += 1
+    return frequencies",True,False,AssertionError
